@@ -119,6 +119,17 @@ h2 .ur{font-family:var(--urdu);font-size:16px;font-weight:400;color:var(--muted)
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:600px){body{font-size:18px}.logo{width:128px;height:128px}}
+
+/* human check + toast + honeypot */
+.hv-ov{position:fixed;inset:0;z-index:99;background:rgba(7,59,38,.72);display:grid;place-items:center;padding:20px}
+.hv-box{background:#fff;border-radius:18px;max-width:340px;width:100%;padding:22px 18px 14px;text-align:center;font-family:var(--head)}
+.hv-box p{margin:0 0 16px;font-size:19px;font-weight:700;line-height:1.35}
+.hv-box p span{display:block;font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);margin-top:4px}
+.hv-row{display:flex;gap:10px;justify-content:center}
+.hv-row button{flex:1;min-height:58px;font-size:28px;border:2px solid var(--gold);border-radius:14px;background:var(--tint);cursor:pointer}
+.hv-x{margin-top:12px;background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;padding:6px 12px}
+.hv-toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:100;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;text-align:center}
+.trap{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 </style>
 
 <!-- ============================================================
@@ -127,29 +138,15 @@ h2 .ur{font-family:var(--urdu);font-size:16px;font-weight:400;color:var(--muted)
 <script>
 window.DSA_CONFIG = {
   PIXEL_ID: "1749444166804193",
-  TELEGRAM_LINK: "https://t.me/+DrefWh59PtkzMDRl",
-
-  // Telegram Bot Token option -- we will add it later.
-  // Leave "....." as-is until then; the page uses the normal Telegram link above.
-  BOT_TOKEN: ".....",
-  CHAT_ID: ".....",            // channel id (e.g. -100xxxxxxxxxx) - needed together with BOT_TOKEN
-
-  REDIRECT_DELAY_MS: 280,      // gives the Pixel beacon time to leave before Telegram opens
+  // Telegram link is stored split + encoded (not visible as plain text in the page source).
+  // To change it: base64 of the full link, cut into two halves, put the 2nd half first.
+  LK: ["cmVmV2g1OVB0a3pNRFJs", "aHR0cHM6Ly90Lm1lLytE"],
+  MIN_DWELL_MS: 3000,          // taps faster than this must pass the emoji check
+  REDIRECT_DELAY_MS: 350,      // gives the Pixel beacon time to leave before Telegram opens
   DEDUPE_HOURS: 24             // same visitor tapping again will not fire a second Lead
 };
 </script>
 
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', window.DSA_CONFIG.PIXEL_ID);
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1749444166804193&ev=PageView&noscript=1"></noscript>
 </head>
 
 <body>
@@ -170,7 +167,7 @@ fbq('track', 'PageView');
     </p>
 
     <!-- BUTTON 1: just below the eyebrow -->
-    <a class="tg-btn js-tg" id="btnTop" href="https://t.me/+DrefWh59PtkzMDRl" rel="noopener">
+    <a class="tg-btn js-tg" id="btnTop" href="#" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 3.6 2.9 10.9c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8L23 5c.3-1.3-.5-1.9-1.1-1.4ZM9 13.8l9.5-6c.4-.3.9-.1.5.2l-7.9 7.1-.3 3.3L9 13.8Z"/></svg>
       <span>टेलीग्राम चैनल जॉइन करें
         <em>Join the Telegram Channel</em>
@@ -214,7 +211,7 @@ fbq('track', 'PageView');
     <p>अभी जुड़ें और सीखना शुरू करें
       <span>Join now and start learning</span>
       <span class="ur" lang="ur">ابھی جڑیں اور سیکھنا شروع کریں</span></p>
-    <a class="tg-btn js-tg" id="btnBottom" href="https://t.me/+DrefWh59PtkzMDRl" rel="noopener">
+    <a class="tg-btn js-tg" id="btnBottom" href="#" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 3.6 2.9 10.9c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8L23 5c.3-1.3-.5-1.9-1.1-1.4ZM9 13.8l9.5-6c.4-.3.9-.1.5.2l-7.9 7.1-.3 3.3L9 13.8Z"/></svg>
       <span>टेलीग्राम चैनल जॉइन करें
         <em>Join the Telegram Channel</em>
@@ -238,26 +235,91 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
+<a class="trap" href="#" tabindex="-1" aria-hidden="true" rel="nofollow">Join Telegram</a>
+
 <script>
 (function(){
   "use strict";
   var C = window.DSA_CONFIG;
   var KEY = "shifa_lead_" + C.PIXEL_ID;
-  var busy = false;
+  var T0 = Date.now();
+  var PASS = 7;                                  // score needed to skip the emoji check
+  var H = {touch:0, down:0, move:0, scroll:0, key:0};
+  var trapped = false, busy = false, tapInfo = null;
+  var pixelStarted = false, pixelReady = false;
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  /* ---------- basic bot / automation signals ---------- */
-  function looksAutomated(){
+  /* ---------- Meta Pixel: loads only after a real human gesture ---------- */
+  function loadPixel(){
+    if (pixelStarted) return;
+    pixelStarted = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq("init", C.PIXEL_ID);
+    fbq("track", "PageView");
+    var el = document.querySelector('script[src*="fbevents.js"]');
+    if (el){
+      el.addEventListener("load",  function(){ pixelReady = true; });
+      el.addEventListener("error", function(){ pixelReady = true; });
+    }
+  }
+  function pixelWait(max){
+    return new Promise(function(res){
+      var t0 = Date.now();
+      (function p(){ if (pixelReady || Date.now() - t0 > max) return res(); setTimeout(p, 60); })();
+    });
+  }
+
+  /* ---------- automation signals (hard blocks) ---------- */
+  function hardBot(){
     try{
-      var ua = navigator.userAgent || "";
-      if (navigator.webdriver) return true;
-      if (/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|python-requests|curl\//i.test(ua)) return true;
+      var n = navigator, ua = n.userAgent || "";
+      if (n.webdriver) return true;
+      if (/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|python|curl\/|wget|axios|node-fetch|Go-http|Scrapy|httpclient|libwww|facebookexternalhit|Facebot|\bbot\b|crawler|spider/i.test(ua)) return true;
       if (!screen.width || !screen.height) return true;
+      if (window.callPhantom || window._phantom || window.__nightmare || window.domAutomation || window.domAutomationController) return true;
+      if (document.documentElement.getAttribute("webdriver")) return true;
+      if (window.outerWidth === 0 && window.outerHeight === 0) return true;
     }catch(e){}
     return false;
   }
-  var automated = looksAutomated();
+  function webglBad(){
+    try{
+      var c = document.createElement("canvas");
+      var g = c.getContext("webgl") || c.getContext("experimental-webgl");
+      if (!g) return false;
+      var x = g.getExtension("WEBGL_debug_renderer_info");
+      if (!x) return false;
+      return /SwiftShader|llvmpipe|Mesa OffScreen|VirtualBox|VMware/i.test(String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)));
+    }catch(e){ return false; }
+  }
+
+  /* ---------- human score ---------- */
+  function score(ev){
+    var s = 0, n = navigator, ua = n.userAgent || "";
+    var mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+    if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) s += 2;          // opened inside Facebook/Instagram app
+    if (/[?&]fbclid=/.test(location.search)) s += 2;             // real Meta ad click carries fbclid
+    if (mobile) s += 1;
+    if (H.touch || H.down) s += 2;
+    if (H.scroll) s += 2;
+    if (H.move >= 3) s += 1;
+    var pointerOk = (tapInfo && (Date.now() - tapInfo.t) < 3000) || (ev.detail === 0 && H.key > 0);
+    if (pointerOk) s += 2;                                       // real press happened before the click
+    if (mobile && !(n.maxTouchPoints > 0)) s -= 4;               // fake mobile UA
+    if (webglBad()) s -= 4;                                      // virtual machine / headless GPU
+    if (!n.languages || !n.languages.length) s -= 3;
+    try{
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (tz && !/Kolkata|Calcutta/i.test(tz)) s -= 1;
+    }catch(e){}
+    if (trapped) s -= 10;
+    return s;
+  }
 
   /* ---------- once-per-visitor dedupe ---------- */
   function alreadyCounted(){
@@ -272,56 +334,124 @@ fbq('track', 'PageView');
     try{ localStorage.setItem(KEY, String(Date.now())); sessionStorage.setItem(KEY, "1"); }catch(e){}
   }
 
-  /* ---------- Telegram Bot Token option ----------
-     While BOT_TOKEN / CHAT_ID are "....." this does nothing and the normal
-     TELEGRAM_LINK is used. Once filled, every visitor gets a unique
-     join-request invite link (helps match Meta clicks with Telegram requests). */
-  function botReady(){
-    return C.BOT_TOKEN && C.CHAT_ID && C.BOT_TOKEN.indexOf("....") === -1 && C.CHAT_ID.indexOf("....") === -1;
+  /* ---------- human gesture listeners (trusted events only) ---------- */
+  function seen(k){
+    H[k]++;
+    if (!pixelStarted && (H.touch || H.down || H.scroll || H.key || H.move >= 3)){
+      setTimeout(function(){ if (!hardBot() && !trapped) loadPixel(); }, 700);
+    }
   }
-  function getInviteLink(eventId){
-    if (!botReady()) return Promise.resolve(C.TELEGRAM_LINK);
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 1500);
-    return fetch("https://api.telegram.org/bot" + C.BOT_TOKEN + "/createChatInviteLink", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({ chat_id: C.CHAT_ID, name: ("web_" + eventId).slice(0,32), creates_join_request: true }),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function(r){ return r.json(); })
-      .then(function(j){ clearTimeout(timer); return (j && j.ok && j.result && j.result.invite_link) ? j.result.invite_link : C.TELEGRAM_LINK; })
-      .catch(function(){ clearTimeout(timer); return C.TELEGRAM_LINK; });
+  function listen(type, k, filter){
+    window.addEventListener(type, function(e){
+      if (e.isTrusted && (!filter || filter(e))) seen(k);
+    }, {passive:true, capture:true});
   }
+  listen("touchstart", "touch");
+  listen("pointerdown", "down");
+  listen("pointermove", "move");
+  listen("keydown", "key");
+  listen("scroll", "scroll", function(){ return (window.pageYOffset || 0) > 12; });
+
+  /* honeypot link: invisible to people, clicked by crawlers that click every link */
+  var trap = document.querySelector(".trap");
+  if (trap) trap.addEventListener("click", function(e){ e.preventDefault(); trapped = true; });
+
+  /* ---------- link is revealed only after all checks pass ---------- */
+  function realLink(){
+    try{ return atob(C.LK[1] + C.LK[0]); }catch(e){ return ""; }
+  }
+
+  /* ---------- emoji check (only for low score or very fast taps) ---------- */
+  function challenge(){
+    return new Promise(function(resolve){
+      var E = ["\uD83C\uDF4E","\uD83C\uDF19","\u2B50","\uD83C\uDF38","\uD83D\uDD14","\uD83D\uDE97"];
+      var pool = E.slice().sort(function(){ return Math.random() - .5; }).slice(0, 4);
+      var target = pool[Math.floor(Math.random() * 4)];
+      var ov = document.createElement("div");
+      ov.className = "hv-ov";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      var box = document.createElement("div");
+      box.className = "hv-box";
+      var p = document.createElement("p");
+      p.innerHTML = "\u0906\u0917\u0947 \u092C\u0922\u093C\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F " + target + " \u0926\u092C\u093E\u090F\u0901<span>Tap " + target + " to continue</span>";
+      var row = document.createElement("div");
+      row.className = "hv-row";
+      function done(v){ if (ov.parentNode) ov.parentNode.removeChild(ov); resolve(v); }
+      pool.forEach(function(em){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = em;
+        b.addEventListener("click", function(e){ if (!e.isTrusted) return; done(em === target); });
+        row.appendChild(b);
+      });
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "hv-x"; x.textContent = "\u2715";
+      x.addEventListener("click", function(){ done(false); });
+      box.appendChild(p); box.appendChild(row); box.appendChild(x);
+      ov.appendChild(box);
+      document.body.appendChild(ov);
+    });
+  }
+
+  function toast(){
+    var t = document.createElement("div");
+    t.className = "hv-toast";
+    t.setAttribute("role", "status");
+    t.innerHTML = "\u0915\u0943\u092A\u092F\u093E \u092B\u093F\u0930 \u0938\u0947 \u0926\u092C\u093E\u090F\u0901 \u2022 Please tap again";
+    document.body.appendChild(t);
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 3500);
+  }
+  function release(btn){ busy = false; btn.removeAttribute("aria-busy"); }
 
   /* ---------- single tracking + redirect path for BOTH buttons ---------- */
-  function go(url){ window.location.href = url; }
-
   function onTap(ev){
     ev.preventDefault();
-    if (!ev.isTrusted) return;            // ignore synthetic / script-made clicks
-    if (automated) return;                // no Lead, no redirect for bots
+    if (!ev.isTrusted) return;                       // synthetic / script-made clicks
     if (busy) return;
+    if (hardBot() || trapped) return;                // no Lead, no link for bots
+    if (document.visibilityState && document.visibilityState !== "visible") return;
     busy = true;
     var btn = ev.currentTarget;
-    btn.setAttribute("aria-busy","true");
+    btn.setAttribute("aria-busy", "true");
 
-    var eventId = "lead_" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
-    var fire = !alreadyCounted();
-    if (fire && typeof fbq === "function"){
-      try{
-        fbq("track", "Lead", { content_name: "SHIFA Skill Academy Telegram" }, { eventID: eventId });
-        markCounted();
-      }catch(e){}
-    }
-    var wait = new Promise(function(res){ setTimeout(res, C.REDIRECT_DELAY_MS); });
-    Promise.all([getInviteLink(eventId), wait]).then(function(r){ go(r[0]); });
+    var sc = score(ev);
+    var fromAd = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent || "") || /[?&]fbclid=/.test(location.search);
+    var need = (sc < PASS) || !fromAd || ((Date.now() - T0) < C.MIN_DWELL_MS);
+    (need ? challenge() : Promise.resolve(true)).then(function(ok){
+      if (!ok){ release(btn); return; }
+      loadPixel();
+      var eid = "lead_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      var url = realLink();
+      if (!url){ toast(); release(btn); return; }
+      return pixelWait(1500).then(function(){
+        if (!alreadyCounted() && typeof fbq === "function"){
+          try{
+            fbq("track", "Lead", {content_name: "SHIFA Skill Academy Telegram"}, {eventID: eid});
+            markCounted();
+          }catch(e){}
+        }
+        setTimeout(function(){ window.location.href = url; }, C.REDIRECT_DELAY_MS);
+      });
+    });
   }
 
   var btns = document.querySelectorAll(".js-tg");
   for (var i = 0; i < btns.length; i++){
-    btns[i].setAttribute("href", C.TELEGRAM_LINK);
+    btns[i].setAttribute("href", "#");
+    btns[i].addEventListener("pointerdown", function(e){
+      if (e.isTrusted) tapInfo = {t: Date.now(), type: e.pointerType};
+    }, {passive:true});
     btns[i].addEventListener("click", onTap);
   }
+
+  /* back button from Telegram: unlock the buttons again */
+  window.addEventListener("pageshow", function(e){
+    if (e.persisted){
+      busy = false;
+      for (var j = 0; j < btns.length; j++) btns[j].removeAttribute("aria-busy");
+    }
+  });
 })();
 </script>
 </body>
